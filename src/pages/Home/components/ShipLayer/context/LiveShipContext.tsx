@@ -286,9 +286,7 @@ export function LiveShipProvider({
 
   // 2. Direct Browser AISStream WebSocket Connection
   useEffect(() => {
-    const aisApiKey =
-      import.meta.env.VITE_AISSTREAM_API_KEY ||
-      "4e9ffc8e2f1a92a58fc18d98651ad789d3a80501";
+    const aisApiKey = import.meta.env.VITE_AISSTREAM_API_KEY;
 
     if (!aisApiKey) return;
 
