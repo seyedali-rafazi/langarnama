@@ -1,6 +1,8 @@
 <div align="center">
 
-# Langarnama (لنگرنما)
+<img src="./public/Langarnama%20Nautical%20Logo.png" alt="Langarnama Nautical Logo" width="320" />
+
+# Langarnama
 
 **Interactive real-time maritime surveillance, vessel tracking, and nautical GIS platform**
 
@@ -262,8 +264,8 @@ The backend exposes full RESTful endpoints and a streaming WebSocket:
 
 ### 📮 Postman Collection
 
-A complete, preconfigured Postman collection is included in the repository:
-- **File:** [`backend/langarnama_postman_collection.json`](file:///d:/web%20project/closed%20project/langarnama/lng/backend/langarnama_postman_collection.json)
+A preconfigured Postman collection is included in the companion `backend/` repository:
+- **File:** `backend/langarnama_postman_collection.json`
 
 **How to Import:**
 1. Open **Postman** and click **Import**.
@@ -276,21 +278,10 @@ A complete, preconfigured Postman collection is included in the repository:
 
 ```
 lng/
-├── backend/                             # FastAPI Python Backend
-│   ├── app/
-│   │   ├── api/v1/                      # REST & WebSocket route handlers
-│   │   ├── core/                        # Settings & logging configuration
-│   │   ├── data/                        # Baseline vessel, port & station JSON
-│   │   ├── models/                      # Pydantic schemas
-│   │   └── services/                    # AISStream consumer, cache manager & broadcaster
-│   ├── tests/                           # Pytest test suite
-│   ├── langarnama_postman_collection.json
-│   ├── requirements.txt
-│   └── run.py                           # Server runner script
 ├── public/
-│   ├── icons/                           # Custom SVG icons
-│   ├── robots.txt                       # SEO crawler guidelines
-│   └── sitemap.xml                      # Generated sitemap template
+│   ├── Langarnama Nautical Logo.png     # Brand logo & favicon
+│   ├── favicon.svg                      # Legacy SVG icon
+│   └── icons.svg                        # Icon sprite
 ├── src/
 │   ├── components/
 │   │   ├── layout/                      # AppShell (persistent map mount across routes)
@@ -302,8 +293,8 @@ lng/
 │   │   │   │   ├── MapFlatViewEnforcer/ # Prevents 3D tilt disorientation
 │   │   │   │   ├── MapNavigator/        # Compass, zoom, home, locate user
 │   │   │   │   └── MapStyleSynchronizer/# Smooth token-free basemap switcher
-│   │   │   └── context/                 # MapToolContext (exclusive tool exclusivity)
-│   │   └── utils/                       # Collapsible sidebars & accordion tools
+│   │   │   └── context/                 # MapToolContext (exclusive tool selection)
+│   │   └── utils/                       # Collapsible sidebars, loaders & accordion tools
 │   ├── hooks/
 │   │   └── queries/                     # TanStack Query hooks (ships, reference data, stats)
 │   ├── pages/
@@ -318,13 +309,13 @@ lng/
 │   │   │   └── Home.tsx
 │   │   ├── Settings/                    # Settings panel (basemap styles, vessel icon size, labels)
 │   │   └── Ship/                        # Fleet directory & detailed vessel telemetry
-│   │       ├── ShipDetailPage.tsx      # Comprehensive ship parameters & route waypoints
-│   │       └── ShipListPage.tsx        # Virtualized fleet list with filters & sorting
+│   │       ├── ShipDetailPage.tsx       # Comprehensive ship parameters & route waypoints
+│   │       └── ShipListPage.tsx         # Virtualized fleet list with filters & sorting
 │   ├── services/                        # API client, WebSocket managers & query keys
 │   ├── store/                           # Redux Toolkit (settings slice, map basemaps)
 │   ├── App.tsx                          # App shell, routing & context providers
 │   └── main.tsx                         # Client application entry point
-├── .env.example
+├── .env                                 # Local environment configuration
 ├── package.json
 ├── tsconfig.json
 ├── vercel.json                          # Edge proxy rewrites for backend & SPA routes

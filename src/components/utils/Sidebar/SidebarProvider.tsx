@@ -1,4 +1,4 @@
-import { Anchor, Close } from "@mui/icons-material";
+import { Close } from "@mui/icons-material";
 import { Box, IconButton, Stack, Tooltip, Typography } from "@mui/material";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -190,41 +190,86 @@ export const SidebarProvider = ({ children, config }) => {
             }}
           >
             {/* brand emblem */}
-            <Box
-              sx={{
-                position: "relative",
-                width: 44,
-                height: 44,
-                mb: 1,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: "14px",
-                background:
-                  "linear-gradient(140deg, rgba(6,182,212,0.25) 0%, rgba(6,182,212,0.06) 100%)",
-                border: "1px solid rgba(34,211,238,0.4)",
-                boxShadow: "0 0 22px rgba(6,182,212,0.18)",
+            <Tooltip
+              title="Langarnama"
+              placement="right"
+              arrow
+              slotProps={{
+                tooltip: {
+                  sx: {
+                    bgcolor: "#0b1117",
+                    border: "1px solid rgba(34,211,238,0.35)",
+                    color: "rgba(255,255,255,0.9)",
+                    fontFamily: MONO,
+                    fontSize: "0.62rem",
+                    letterSpacing: "0.14em",
+                    textTransform: "uppercase",
+                    px: 1.25,
+                    py: 0.5,
+                  },
+                },
+                arrow: { sx: { color: "#0b1117" } },
               }}
             >
-              <Anchor sx={{ fontSize: 23, color: "#22d3ee" }} />
               <Box
+                onClick={() => {
+                  closeSidebar();
+                  navigate("/");
+                }}
+                role="button"
+                aria-label="Langarnama Home"
                 sx={{
-                  position: "absolute",
-                  right: -2,
-                  top: -2,
-                  width: 9,
-                  height: 9,
-                  borderRadius: "50%",
-                  bgcolor: "#22c55e",
-                  border: "2px solid #0a0e12",
-                  animation: "rail-live 2.2s ease-in-out infinite",
-                  "@keyframes rail-live": {
-                    "0%, 100%": { boxShadow: "0 0 0 0 rgba(34,197,94,0.6)" },
-                    "50%": { boxShadow: "0 0 0 4px rgba(34,197,94,0)" },
+                  position: "relative",
+                  width: 50,
+                  height: 36,
+                  mb: 1,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  borderRadius: "10px",
+                  overflow: "visible",
+                  cursor: "pointer",
+                  bgcolor: "#000000",
+                  border: "1px solid rgba(34,211,238,0.38)",
+                  boxShadow: "0 0 22px rgba(6,182,212,0.18)",
+                  transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+                  "&:hover": {
+                    borderColor: "rgba(34,211,238,0.7)",
+                    boxShadow: "0 0 26px rgba(6,182,212,0.3)",
                   },
                 }}
-              />
-            </Box>
+              >
+                <Box
+                  component="img"
+                  src="/Langarnama%20Nautical%20Logo.png"
+                  alt="Langarnama Logo"
+                  sx={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                    borderRadius: "9px",
+                    display: "block",
+                  }}
+                />
+                <Box
+                  sx={{
+                    position: "absolute",
+                    right: -3,
+                    top: -3,
+                    width: 9,
+                    height: 9,
+                    borderRadius: "50%",
+                    bgcolor: "#22c55e",
+                    border: "2px solid #0a0e12",
+                    animation: "rail-live 2.2s ease-in-out infinite",
+                    "@keyframes rail-live": {
+                      "0%, 100%": { boxShadow: "0 0 0 0 rgba(34,197,94,0.6)" },
+                      "50%": { boxShadow: "0 0 0 4px rgba(34,197,94,0)" },
+                    },
+                  }}
+                />
+              </Box>
+            </Tooltip>
             <Typography
               sx={{
                 fontFamily: MONO,

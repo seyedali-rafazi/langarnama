@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/Langarnama%20Nautical%20Logo.png" />
+    <link rel="apple-touch-icon" href="/Langarnama%20Nautical%20Logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0d1216" />
 
@@ -27,15 +28,16 @@
       property="og:description"
       content="Track vessels on an interactive maritime map with fleet pages, voyage data, and professional nautical tools."
     />
-    <meta property="og:image" content="https://www.langarnama.ir/favicon.svg" />
+    <meta property="og:image" content="https://www.langarnama.ir/Langarnama%20Nautical%20Logo.png" />
     <meta property="og:locale" content="en_US" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Langarnama — Maritime Ship Tracking &amp; Interactive Map" />
     <meta
       name="twitter:description"
       content="Interactive maritime map for vessel tracking, fleet management, and nautical tools."
     />
+    <meta name="twitter:image" content="https://www.langarnama.ir/Langarnama%20Nautical%20Logo.png" />
 
     <script type="application/ld+json">
       {
@@ -274,6 +276,14 @@
           opacity: 0;
         }
       }
+      .app-loading__logo {
+        width: 210px;
+        max-width: 70vw;
+        height: auto;
+        display: block;
+        mix-blend-mode: screen;
+        filter: drop-shadow(0 0 24px rgba(6, 182, 212, 0.25));
+      }
       .app-loading__subtitle {
         font-size: 9px;
         letter-spacing: 5px;
@@ -361,7 +371,11 @@
       </div>
 
       <div class="app-loading__brand">
-        <div class="app-loading__title">Langarnama</div>
+        <img
+          src="/Langarnama%20Nautical%20Logo.png"
+          alt="Langarnama"
+          class="app-loading__logo"
+        />
         <div class="app-loading__subtitle">Maritime Tracking</div>
       </div>
 
